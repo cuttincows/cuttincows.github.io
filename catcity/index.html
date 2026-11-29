@@ -8,6 +8,12 @@
         val = +val + 1;
         updateRender();
         localStorage.setItem('local', val);
+        playMeowSfx();
+    }
+
+    function playMeowSfx() {
+        var audio = new Audio("meow.mp3");
+        audio.play();
     }
 
     function reset() {
