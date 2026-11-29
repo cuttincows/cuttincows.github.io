@@ -22,13 +22,13 @@ body {text-align: center;}
     }
 
     function height() {
-        return Math.max( body.scrollHeight, body.offsetHeight, 
-                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+        return Math.max( body.scrollHeight, body.offsetHeight );
+                      // html.clientHeight, html.scrollHeight, html.offsetHeight );
     }
 
     function width() {
-        return Math.max( body.scrollWidth, body.offsetWidth, 
-                       html.clientWidth, html.scrollWidth, html.offsetWidth );
+        return Math.max( body.scrollWidth, body.offsetWidth );
+                      // html.clientWidth, html.scrollWidth, html.offsetWidth );
 
     }
 
