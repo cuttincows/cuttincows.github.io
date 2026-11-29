@@ -20,7 +20,7 @@
     function pawPrint() {
         var paw = document.createElement("img");
         paw.src = "paw_001.png";
-        paw.style.position = "relative";
+        paw.style.position = "absolute";
         paw.style.top = getRandomArbitrary(0, document.body.scrollheight);
         paw.style.left = getRandomArbitrary(0, document.body.scrollwidth);
         document.getElementById("body").appendChild(paw);
