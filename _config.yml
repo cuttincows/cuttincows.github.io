@@ -1,3 +1,5 @@
 theme: jekyll-theme-minimal
 title: Cat City
 description: Kity cat meowow!
+baseurl: "/catcity"
+
