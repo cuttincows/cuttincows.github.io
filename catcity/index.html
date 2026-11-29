@@ -4,9 +4,10 @@
     var val = 0;
     // keep the contents of the input in local storage, called by input onkeydown
     function storeVal() {
-        localStorage.setItem('local', val);
+        val = val + 1;
         alert(val);
         updateRender();
+        localStorage.setItem('local', val);
     }
 
     function updateRender() {
