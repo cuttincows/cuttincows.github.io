@@ -1,6 +1,8 @@
-<button onclick="storeVal()">Meow</button>
-<button onclick="reset()">Reset :(</button>
-<p id="local-input">0</p>
+<body>
+    <button onclick="storeVal()">Meow</button>
+    <button onclick="reset()">Reset :(</button>
+    <p id="local-input">0</p>
+</body>
 <script>
     var val = 0;
     // keep the contents of the input in local storage, called by input onkeydown
@@ -13,7 +15,9 @@
     }
 
     function pawPrint() {
-        var paw = document.createElement("img src='paw_001.pmg'");
+        var paw = document.createElement("img");
+        paw.src = "paw_001.png";
+        document.getElemenById("body").appendChild(paw);
     }
 
     function playMeowSfx() {
