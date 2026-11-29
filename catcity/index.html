@@ -6,11 +6,15 @@
     function storeVal() {
         localStorage.setItem('local', val);
         alert(val);
+        updateRender();
+    }
+
+    function updateRender() {
+        document.getElementById('local-input').value = val;
     }
 
     // if previous storage exists, use it
     if(localStorage.getItem('local') !== null) {
-        var val = localStorage.getItem('local');
-        document.getElementById('local-input').value = val;
+        val = localStorage.getItem('local');
     }
 </script>
