@@ -20,6 +20,9 @@
     function pawPrint() {
         var paw = document.createElement("img");
         paw.src = "paw_001.png";
+        paw.style.position = "relative";
+        paw.style.top = getRandomArbitrary(0, document.body.scrollheight);
+        paw.style.left = getRandomArbitrary(0, document.body.scrollwidth);
         document.getElementById("body").appendChild(paw);
         setInterval(function(){paw.remove()}, getRandomArbitrary(750, 3000));
     }
