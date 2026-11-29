@@ -1,4 +1,4 @@
-<body>
+<body id="body">
     <button onclick="storeVal()">Meow</button>
     <button onclick="reset()">Reset :(</button>
     <p id="local-input">0</p>
@@ -17,7 +17,7 @@
     function pawPrint() {
         var paw = document.createElement("img");
         paw.src = "paw_001.png";
-        document.firstChild().appendChild(paw);
+        document.getElementById("body").appendChild(paw);
     }
 
     function playMeowSfx() {
