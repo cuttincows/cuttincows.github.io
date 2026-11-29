@@ -36,8 +36,8 @@ body {text-align: center;}
         var paw = document.createElement("img");
         paw.src = "paw_001.png";
         paw.style.position = "absolute";
-        paw.style.top = getRandomArbitrary(0, height());
-        paw.style.left = getRandomArbitrary(0, width());
+        paw.style.top = getRandomArbitrary(0, height() - 256);
+        paw.style.left = getRandomArbitrary(0, width() - 256);
         document.getElementById("body").appendChild(paw);
         setInterval(function(){paw.remove()}, getRandomArbitrary(750, 3000));
     }
