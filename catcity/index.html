@@ -13,11 +13,15 @@
         playMeowSfx();
         pawPrint();
     }
+    function getRandomArbitrary(min, max) {
+        return Math.random() * (max - min) + min;
+    }
 
     function pawPrint() {
         var paw = document.createElement("img");
         paw.src = "paw_001.png";
         document.getElementById("body").appendChild(paw);
+        setInterval(function(){paw.remove()}, getRandomArbitrary(750, 3000));
     }
 
     function playMeowSfx() {
