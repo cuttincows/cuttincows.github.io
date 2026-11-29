@@ -27,8 +27,12 @@
         setInterval(function(){paw.remove()}, getRandomArbitrary(750, 3000));
     }
 
+    var audio = null;
+
     function playMeowSfx() {
-        var audio = new Audio("meow.mp3");
+        if (audio == null} {
+            audio = new Audio("meow.mp3");
+        }
         audio.play();
     }
 
