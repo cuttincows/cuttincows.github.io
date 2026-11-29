@@ -1,12 +1,14 @@
-<button onpress="store(this)">Meow</button>
+<button onclick="store(this)">Meow</button>
 <script>
+    var val = 0;
     // keep the contents of the input in local storage, called by input onkeydown
     function store(e) {
-        localStorage.setItem('local', e.value)
+        localStorage.setItem('local', e.value);
     }
 
     // if previous storage exists, use it
     if(localStorage.getItem('local') !== null) {
-        document.getElementById('local-input').value = localStorage.getItem('local')
+        var val = localStorage.getItem('local');
+        document.getElementById('local-input').value = val;
     }
 </script>
