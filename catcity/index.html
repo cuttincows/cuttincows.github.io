@@ -17,12 +17,23 @@
         return Math.random() * (max - min) + min;
     }
 
+    function height() {
+        return Math.max( body.scrollHeight, body.offsetHeight, 
+                       html.clientHeight, html.scrollHeight, html.offsetHeight );
+    }
+
+    function width() {
+        return Math.max( body.scrollWidth, body.offsetWidth, 
+                       html.clientWidth, html.scrollWidth, html.offsetWidth );
+
+    }
+
     function pawPrint() {
         var paw = document.createElement("img");
         paw.src = "paw_001.png";
         paw.style.position = "absolute";
-        paw.style.top = getRandomArbitrary(0, document.body.scrollheight);
-        paw.style.left = getRandomArbitrary(0, document.body.scrollwidth);
+        paw.style.top = getRandomArbitrary(0, height());
+        paw.style.left = getRandomArbitrary(0, width());
         document.getElementById("body").appendChild(paw);
         setInterval(function(){paw.remove()}, getRandomArbitrary(750, 3000));
     }
