@@ -42,12 +42,9 @@ body {text-align: center;}
         setInterval(function(){paw.remove()}, getRandomArbitrary(750, 3000));
     }
 
-    var audio = null;
-
     function playMeowSfx() {
-        if (audio == null) {
-            audio = new Audio("meow.mp3");
-        }
+        // throwaway ref, for a fresh audio instance
+        var audio = new Audio("meow.mp3");
         audio.play();
     }
 
