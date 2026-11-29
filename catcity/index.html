@@ -1,4 +1,5 @@
 <button onclick="storeVal()">Meow</button>
+<button onclick="reset()">Reset :(</button>
 <p id="local-input">0</p>
 <script>
     var val = 0;
@@ -7,6 +8,12 @@
         val = +val + 1;
         updateRender();
         alert(val);
+        localStorage.setItem('local', val);
+    }
+
+    function reset() {
+        val = 0;
+        updateRender();
         localStorage.setItem('local', val);
     }
 
