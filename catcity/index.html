@@ -10,11 +10,13 @@
     }
 
     function updateRender() {
-        document.getElementById('local-input').value = val;
+        document.getElementById('local-input').value = "Meows wowed: " + val;
     }
 
     // if previous storage exists, use it
     if(localStorage.getItem('local') !== null) {
         val = localStorage.getItem('local');
     }
+    // First render init
+    updateRender();
 </script>
