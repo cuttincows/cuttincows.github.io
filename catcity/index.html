@@ -35,8 +35,10 @@ body {text-align: center;}
 
     function pet() {
         purrs = +purrs + 1;
+        val -= 10;
         updateRender();
         localStorage.setItem('local2', purrs);
+        localStorage.setItem('local', val);
     }
 
     function pawPrint() {
