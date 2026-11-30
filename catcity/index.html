@@ -1,16 +1,18 @@
-    <style>
+<style>
 body {text-align: center;}
 </style>
 
 <body id="body">
     <button onclick="storeVal()">Meow</button>
     <button onclick="reset()">Reset :(</button>
-    </br>
+    </br></br>
     <button onclick="pet()" style="visibility:hidden" id="pet">Pet!!!!</button>
     <p id="local-input">0</p>
+    <image src="purr_pet.png" id="purr_pet" style="visibility:hidden">
 </body>
 <script>
-    var val = 0;
+    var val = +0;
+    var purrs = +0;
     // keep the contents of the input in local storage, called by input onkeydown
     function storeVal() {
         val = +val + 1;
@@ -25,13 +27,16 @@ body {text-align: center;}
 
     function height() {
         return Math.max( body.scrollHeight, body.offsetHeight );
-                      // html.clientHeight, html.scrollHeight, html.offsetHeight );
     }
 
     function width() {
         return Math.max( body.scrollWidth, body.offsetWidth );
-                      // html.clientWidth, html.scrollWidth, html.offsetWidth );
+    }
 
+    function pet() {
+        purrs = +purrs + 1;
+        updateRender();
+        localStorage.setItem('local2', purrs);
     }
 
     function pawPrint() {
@@ -52,20 +57,28 @@ body {text-align: center;}
 
     function reset() {
         val = 0;
+        purrs = 0;
         updateRender();
         localStorage.setItem('local', val);
+        localStorage.setItem('local2', purrs);
     }
 
     function updateRender() {
         document.getElementById('local-input').innerHTML = "Meows wowed: " + val;
-        var petButtonVisibleStyle = val > 10 ? "visible" : "hidden";
-        document.getElementById('pet').style.visibility = petButtonVisibleStyle;
         
+        var petButtonVisibleStyle = val >= 10 ? "visible" : "hidden";
+        document.getElementById('pet').style.visibility = petButtonVisibleStyle;
+
+        var purrPetVisible = purrs > 0 ? "visible" : "hidden";
+        document.getElementById('purr_pet').style.visibility = purrPetVisible;
     }
 
     // if previous storage exists, use it
     if(localStorage.getItem('local') !== null) {
         val = localStorage.getItem('local');
+    }
+    if(localStorage.getItem('local2') !== null) {
+        purrs = localStorage.getItem('local2');
     }
     // First render init
     updateRender();
