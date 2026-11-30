@@ -1,10 +1,12 @@
-<style>
+    <style>
 body {text-align: center;}
 </style>
 
 <body id="body">
     <button onclick="storeVal()">Meow</button>
     <button onclick="reset()">Reset :(</button>
+    </br>
+    <button onclick="pet()" style="visibility:hidden" id="pet">Pet!!!!</button>
     <p id="local-input">0</p>
 </body>
 <script>
@@ -56,6 +58,9 @@ body {text-align: center;}
 
     function updateRender() {
         document.getElementById('local-input').innerHTML = "Meows wowed: " + val;
+        var petButtonVisibleStyle = val > 10 ? "visible" : "hidden";
+        document.getElementById('pet').style.visibility = petButtonVisibleStyle;
+        
     }
 
     // if previous storage exists, use it
