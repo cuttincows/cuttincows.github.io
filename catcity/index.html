@@ -8,7 +8,10 @@ body {text-align: center;}
     </br></br>
     <button onclick="pet()" style="visibility:hidden" id="pet">Pet!!!!</button>
     <p id="local-input">0</p>
-    <image src="purr_pet.png" id="purr_pet" style="visibility:hidden; position:fixed; bottom:0px; color=#47290a;">
+    <div id="purr_pet" style="visibility:hidden; position:fixed; bottom:0px;">
+        <p id="purr_counter">purr</p>p
+        <image src="purr_pet.png">
+    </div>
 </body>
 <script>
     var val = +0;
@@ -73,6 +76,8 @@ body {text-align: center;}
 
         var purrPetVisible = purrs > 0 ? "visible" : "hidden";
         document.getElementById('purr_pet').style.visibility = purrPetVisible;
+
+        document.getElementById('purr_counter').innerHTML = "purr".repeat(purrs);
     }
 
     // if previous storage exists, use it
